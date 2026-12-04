@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 / 注册 · Cici 化妆品</title>
+  <meta name="description" content="登录 Cici 账号，享受专属护肤顾问与我的询价服务。" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script src="js/cloud.js"></script>
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-side">
+      <img src="assets/hero.png" alt="Cici 品牌" />
+      <div class="overlay-text">
+        <h2>从容之美<br />由此开启</h2>
+        <p>登录后享专属护肤顾问与我的询价</p>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-box">
+        <h1 id="auth-title">欢迎回来</h1>
+        <p class="sub" id="auth-sub">登录以继续使用 Cici 服务</p>
+
+        <div class="auth-tabs">
+          <button type="button" class="active" data-tab="password">密码登录</button>
+          <button type="button" data-tab="otp">验证码登录</button>
+          <button type="button" data-tab="signup">注册</button>
+        </div>
+
+        <!-- 密码登录 -->
+        <form class="auth-form show" id="form-password" novalidate>
+          <div class="field">
+            <label>邮箱</label>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label>密码</label>
+            <input type="password" name="password" placeholder="请输入密码" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">登录</button>
+          <div class="auth-alt"><a href="#" id="to-forgot">忘记密码？</a></div>
+        </form>
+
+        <!-- 验证码登录 -->
+        <form class="auth-form" id="form-otp" novalidate>
+          <div class="field">
+            <label>邮箱</label>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label>验证码</label>
+            <div style="display:flex;gap:10px">
+              <input type="text" name="code" placeholder="6 位验证码" maxlength="8" required style="flex:1" />
+              <button type="button" class="btn btn-outline" id="otp-send" style="padding:13px 18px;white-space:nowrap">获取验证码</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">登录</button>
+        </form>
+
+        <!-- 注册 -->
+        <form class="auth-form" id="form-signup" novalidate>
+          <div class="field">
+            <label>邮箱</label>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label>设置密码</label>
+            <input type="password" name="password" placeholder="至少 6 位" required />
+          </div>
+          <div class="field">
+            <label>邮箱验证码</label>
+            <div style="display:flex;gap:10px">
+              <input type="text" name="code" placeholder="6 位验证码" maxlength="8" required style="flex:1" />
+              <button type="button" class="btn btn-outline" id="signup-send" style="padding:13px 18px;white-space:nowrap">获取验证码</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">注册并登录</button>
+        </form>
+
+        <!-- 忘记密码 -->
+        <form class="auth-form" id="form-forgot" novalidate>
+          <div class="field">
+            <label>邮箱</label>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label>验证码</label>
+            <div style="display:flex;gap:10px">
+              <input type="text" name="code" placeholder="6 位验证码" maxlength="8" required style="flex:1" />
+              <button type="button" class="btn btn-outline" id="forgot-send" style="padding:13px 18px;white-space:nowrap">获取验证码</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>新密码</label>
+            <input type="password" name="password" placeholder="至少 6 位" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">重置密码</button>
+          <div class="auth-alt"><a href="#" id="back-login">返回登录</a></div>
+        </form>
+
+        <div class="auth-msg" id="auth-msg"></div>
+        <div class="auth-alt" style="margin-top:18px">登录即代表同意 Cici 的服务条款与隐私政策</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>产品服务 · Cici 化妆品</title>
+  <meta name="description" content="Cici 化妆品全系产品：彩妆、护肤、香氛、身体护理，东方美学与现代科技的结合。" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script src="js/cloud.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Ci<em>ci</em></a>
+      <button class="nav-toggle" aria-label="菜单"><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="products.html">产品服务</a></li>
+        <li><a href="contact.html">联系我们</a></li>
+        <li><a class="nav-login-link" href="login.html">登录</a></li>
+        <li class="user-chip">
+          <div class="avatar">?</div>
+          <div class="user-menu">
+            <div class="menu-mail"></div>
+            <a href="contact.html#my-inquiries">我的询价</a>
+            <button class="btn-signout">退出登录</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">PRODUCTS &amp; SERVICES</span>
+      <h1>产品与服务</h1>
+      <p>从底妆到香氛，为每一种美量身打造</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" id="filter-bar">
+        <button class="active" data-cat="全部">全部</button>
+        <button data-cat="彩妆">彩妆</button>
+        <button data-cat="底妆">底妆</button>
+        <button data-cat="护肤">护肤</button>
+        <button data-cat="香氛">香氛</button>
+        <button data-cat="身体护理">身体护理</button>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <p style="grid-column:1/-1;text-align:center;color:var(--muted)" id="loading-tip">正在加载产品…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container reveal">
+      <h2>找不到合适的？我们为你定制</h2>
+      <p>专属顾问根据你的肤质与诉求，推荐适配的产品组合</p>
+      <a href="contact.html" class="btn btn-primary">预约咨询</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Ci<em>ci</em></a>
+          <p>Cici 化妆品 —— 以东方美学为魂，以科技配方为骨，为每一位女性打造从容自信的日常之美。</p>
+        </div>
+        <div>
+          <h4>导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="products.html">产品服务</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>产品</h4>
+          <ul>
+            <li><a href="products.html">彩妆系列</a></li>
+            <li><a href="products.html">护肤系列</a></li>
+            <li><a href="products.html">香氛系列</a></li>
+            <li><a href="products.html">身体护理</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>联系</h4>
+          <address>
+            上海市静安区南京西路 1788 号<br />
+            客服热线：400-888-0000<br />
+            Email：hello@cici-beauty.com<br />
+            周一至周日 9:00–21:00
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Cici 化妆品有限公司 版权所有</span>
+        <span>沪ICP备 0000000 号</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

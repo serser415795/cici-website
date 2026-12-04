@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cici 化妆品 · 东方美学 从容之美</title>
+  <meta name="description" content="Cici 化妆品 —— 以东方美学为魂，以科技配方为骨，为每一位女性打造从容自信的日常之美。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script src="js/cloud.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Ci<em>ci</em></a>
+      <button class="nav-toggle" aria-label="菜单"><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="products.html">产品服务</a></li>
+        <li><a href="contact.html">联系我们</a></li>
+        <li><a class="nav-login-link" href="login.html">登录</a></li>
+        <li class="user-chip">
+          <div class="avatar">?</div>
+          <div class="user-menu">
+            <div class="menu-mail"></div>
+            <a href="contact.html#my-inquiries">我的询价</a>
+            <button class="btn-signout">退出登录</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <video autoplay muted loop playsinline poster="assets/hero.png">
+      <source src="assets/Hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-mask"></div>
+    <div class="hero-content">
+      <div class="hero-kicker">CICI BEAUTY</div>
+      <h1>东方美学<br />藏于每一抹从容</h1>
+      <p class="sub">以科技配方，唤醒肌肤本真的光</p>
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-primary">探索产品</a>
+        <a href="about.html" class="btn btn-ghost">了解品牌</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">SCROLL</div>
+  </section>
+
+  <!-- 品牌理念 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">OUR PHILOSOPHY</span>
+        <h2>美，是一种从容的态度</h2>
+        <p class="lead">Cici 相信，真正的美不喧哗、不刻意。我们取东方植物精萃，融现代护肤科技，让护肤成为每日与自己温柔相处的仪式。</p>
+      </div>
+      <div class="card-grid">
+        <div class="feature-card reveal">
+          <div class="icon">🌿</div>
+          <h3>东方植萃</h3>
+          <p>甄选本草与花卉精萃，温润亲肤，把自然之力注入每一次护理。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="icon">🔬</div>
+          <h3>科技配方</h3>
+          <p>联合实验室研发，以稳定传输体系让活性成分真正被肌肤吸收。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="icon">💎</div>
+          <h3>极简美学</h3>
+          <p>摒弃繁复，回归本质。黑金与香槟的克制设计，呼应内在的从容。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据统计 -->
+  <section class="stats-band">
+    <div class="container">
+      <div class="stats-grid reveal">
+        <div class="stat"><div class="num">12<small>年</small></div><div class="label">专注美妆研发</div></div>
+        <div class="stat"><div class="num">200<small>+</small></div><div class="label">经典单品</div></div>
+        <div class="stat"><div class="num">300<small>万</small></div><div class="label">用户信赖</div></div>
+        <div class="stat"><div class="num">36<small>国</small></div><div class="label">远销海外</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选产品 -->
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">BEST SELLERS</span>
+        <h2>明星甄选</h2>
+        <p class="lead">从底妆到香氛，每一件都是被反复验证的心头好。</p>
+      </div>
+      <div class="product-grid" id="home-products">
+        <div class="product-card reveal"><div class="ph"><span class="cat">彩妆</span><img src="assets/product-eyeshadow.jpeg" alt="星璨九色眼影盘" /></div><div class="info"><h3>星璨九色眼影盘 · 落日玫瑰</h3><p class="desc">九色渐变玫瑰调，哑光与珠光细腻配比，一盘搞定日常到晚宴。</p><div class="price-row"><span class="price"><small>¥</small>219</span><button class="ask" data-name="星璨九色眼影盘">询价</button></div></div></div>
+        <div class="product-card reveal"><div class="ph"><span class="cat">彩妆</span><img src="assets/product-lipstick.jpeg" alt="丝绒哑光唇膏" /></div><div class="info"><h3>丝绒哑光唇膏 · 勃艮第红</h3><p class="desc">高定丝绒质地，雾面不拔干，显色饱满持久一整天。</p><div class="price-row"><span class="price"><small>¥</small>169</span><button class="ask" data-name="丝绒哑光唇膏">询价</button></div></div></div>
+        <div class="product-card reveal"><div class="ph"><span class="cat">底妆</span><img src="assets/product-foundation.jpeg" alt="恒颜持妆粉底液" /></div><div class="info"><h3>恒颜持妆粉底液 · 24H</h3><p class="desc">轻盈奶油质地，24 小时持妆贴合，呈现柔焦般自然裸感肌。</p><div class="price-row"><span class="price"><small>¥</small>259</span><button class="ask" data-name="恒颜持妆粉底液">询价</button></div></div></div>
+        <div class="product-card reveal"><div class="ph"><span class="cat">香氛</span><img src="assets/product-perfume.jpeg" alt="花漾女士淡香水" /></div><div class="info"><h3>花漾女士淡香水</h3><p class="desc">前调柑橘清新，中调玫瑰茉莉，尾调麝香温润悠长。</p><div class="price-row"><span class="price"><small>¥</small>459</span><button class="ask" data-name="花漾女士淡香水">询价</button></div></div></div>
+      </div>
+      <div class="center-cta reveal"><a href="products.html" class="btn btn-outline">查看全部产品</a></div>
+    </div>
+  </section>
+
+  <!-- 服务流程 -->
+  <section class="section flow-band">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">HOW WE WORK</span>
+        <h2>从咨询到陪伴</h2>
+        <p class="lead">我们提供的不仅是产品，更是一整套从容变美的服务。</p>
+      </div>
+      <div class="flow-steps reveal">
+        <div class="flow-step"><div class="no">01</div><h4>肌肤咨询</h4><p>专业顾问一对一了解你的肤质与诉求。</p></div>
+        <div class="flow-step"><div class="no">02</div><h4>方案定制</h4><p>结合成分与肤况，推荐适配的产品组合。</p></div>
+        <div class="flow-step"><div class="no">03</div><h4>甄选配送</h4><p>正品直发，礼盒包装，安心送到家。</p></div>
+        <div class="flow-step"><div class="no">04</div><h4>使用指导</h4><p>附赠护肤手法与搭配建议，用得更对。</p></div>
+        <div class="flow-step"><div class="no">05</div><h4>长期陪伴</h4><p>会员专属回访，伴随你的每一步变化。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用户评价 -->
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">WHAT THEY SAY</span>
+        <h2>她们的声音</h2>
+      </div>
+      <div class="quotes-grid">
+        <div class="quote-card reveal"><p>粉底液真的惊艳，带妆一整天也不卡粉，朋友都问我是不是换了皮肤。Cici 的质感配得上它的价格。</p><div class="who"><div class="avatar">林</div><div><b>林小姐</b><span>上海 · 干性肌</span></div></div></div>
+        <div class="quote-card reveal"><p>眼影盘配色太懂亚洲人了，落日玫瑰日常通勤也完全能驾驭，粉质软糯又不飞粉。</p><div class="who"><div class="avatar">Z</div><div><b>Zoe</b><span>广州 · 混油肌</span></div></div></div>
+        <div class="quote-card reveal"><p>香水尾调的麝香很温柔，不撞香。包装也高级，送闺蜜被夸了一整周。</p><div class="who"><div class="avatar">安</div><div><b>安安</b><span>成都 · 敏感肌</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container reveal">
+      <h2>开启你的从容之美</h2>
+      <p>留下你的需求，专属顾问为你定制护肤方案</p>
+      <a href="contact.html" class="btn btn-primary">立即咨询</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Ci<em>ci</em></a>
+          <p>Cici 化妆品 —— 以东方美学为魂，以科技配方为骨，为每一位女性打造从容自信的日常之美。</p>
+        </div>
+        <div>
+          <h4>导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="products.html">产品服务</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>产品</h4>
+          <ul>
+            <li><a href="products.html">彩妆系列</a></li>
+            <li><a href="products.html">护肤系列</a></li>
+            <li><a href="products.html">香氛系列</a></li>
+            <li><a href="products.html">身体护理</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>联系</h4>
+          <address>
+            上海市静安区南京西路 1788 号<br />
+            客服热线：400-888-0000<br />
+            Email：hello@cici-beauty.com<br />
+            周一至周日 9:00–21:00
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Cici 化妆品有限公司 版权所有</span>
+        <span>沪ICP备 0000000 号</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 首页"询价"按钮：跳转到联系页并带入产品名
+    document.querySelectorAll('.ask').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var name = encodeURIComponent(b.getAttribute('data-name') || '');
+        location.href = 'contact.html?product=' + name + '#inquiry';
+      });
+    });
+  </script>
+</body>
+</html>
