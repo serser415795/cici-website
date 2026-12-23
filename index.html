@@ -1,208 +1,521 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cici 化妆品 · 东方美学 从容之美</title>
-  <meta name="description" content="Cici 化妆品 —— 以东方美学为魂，以科技配方为骨，为每一位女性打造从容自信的日常之美。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
-  <script src="js/cloud.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cici — 专注化妆品代工智造</title>
+<meta name="description" content="Cici 是一家实力雄厚的化妆品 OEM/ODM 代工厂，提供从配方研发到成品交付的一站式服务。">
+<style>
+  /* ============================================================
+     设计系统（根据占位产品外观定调：磨砂玻璃 + 香槟金）
+     替换产品图后，可在此处把 --gold 等主色改为真实产品提取色
+     ============================================================ */
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f5f5f7;
+    --bg-warm:#faf8f5;
+    --ink:#1d1d1f;
+    --ink-2:#6e6e73;
+    --ink-3:#86868b;
+    --line:#e5e5ea;
+    --gold:#b89b72;
+    --gold-soft:#e6dccd;
+    --gold-deep:#8f7450;
+    --nav-h:52px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.5;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .section{padding:120px 0}
+  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:16px}
+  h1{font-size:clamp(48px,8vw,88px);font-weight:600;letter-spacing:-.03em;line-height:1.06}
+  h2{font-size:clamp(34px,5vw,56px);font-weight:600;letter-spacing:-.025em;line-height:1.12}
+  h3{font-size:22px;font-weight:600;letter-spacing:-.015em}
+  .lead{font-size:clamp(18px,2.2vw,24px);color:var(--ink-2);font-weight:400;line-height:1.5}
+  .muted{color:var(--ink-2)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 26px;border-radius:999px;font-size:15px;font-weight:500;
+    transition:transform .25s var(--ease),background .25s,color .25s;cursor:pointer;border:0;
+  }
+  .btn-gold{background:var(--ink);color:#fff}
+  .btn-gold:hover{background:var(--gold-deep);transform:translateY(-2px)}
+  .btn-line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-line:hover{border-color:var(--ink);transform:translateY(-2px)}
+
+  /* ---------- 导航 ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
+    background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06);
+  }
+  .nav-in{max-width:1120px;margin:0 auto;height:100%;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-size:20px;font-weight:600;letter-spacing:.14em;display:flex;align-items:center;gap:9px}
+  .logo-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-size:13px;color:var(--ink-2);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links .nav-cta{font-size:12px;padding:7px 16px;border:1px solid var(--gold);border-radius:999px;color:var(--gold-deep)}
+  .nav-links .nav-cta:hover{background:var(--gold);color:#fff}
+  .menu-btn{display:none;background:none;border:0;font-size:22px;cursor:pointer}
+
+  /* ---------- Hero 首屏 ----------
+     素材替换点：把 .hero-video-bg 里的 <div class="video-fallback"> 换成
+     <video autoplay muted loop playsinline src="你的开场视频.mp4"></video> */
+  .hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:var(--bg-warm)}
+  .hero-video-bg{position:absolute;inset:0;overflow:hidden}
+  .video-fallback{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(60% 50% at 50% 40%,rgba(232,220,205,.9),rgba(250,248,245,0) 70%),
+      radial-gradient(40% 40% at 20% 80%,rgba(184,155,114,.18),transparent 70%),
+      radial-gradient(45% 45% at 85% 20%,rgba(184,155,114,.14),transparent 70%),
+      linear-gradient(180deg,#faf8f5,#f3eee7);
+    animation:heroBreath 12s ease-in-out infinite alternate;
+  }
+  @keyframes heroBreath{from{transform:scale(1)}to{transform:scale(1.08)}}
+  .hero-video-bg video{width:100%;height:100%;object-fit:cover}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.05) 40%,rgba(255,255,255,.55))}
+  .hero-content{position:relative;z-index:2;padding:0 24px;animation:rise 1.1s var(--ease) both}
+  .hero .eyebrow{margin-bottom:22px}
+  .hero-sub{margin:26px auto 38px;max-width:620px;font-size:clamp(18px,2.2vw,23px);color:var(--ink-2)}
+  .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.15em;color:var(--ink-3);display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);display:block;animation:drop 2s ease-in-out infinite}
+  @keyframes drop{0%,100%{opacity:.3;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- 滚动驱动逐帧产品揭晓 ----------
+     核心交互：外层 .reveal-stage 高度 300vh，内层 .reveal-sticky 吸顶，
+     JS 根据滚动进度 0→1 驱动 --p，实现逐帧推进与产品揭晓 */
+  .reveal-stage{height:320vh;position:relative;background:var(--bg)}
+  .reveal-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;--p:0}
+  .reveal-grid{max-width:1120px;width:100%;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+  .reveal-copy{opacity:calc((var(--p) - .55) * 3.2);transform:translateY(calc((1 - var(--p)) * 30px));will-change:opacity,transform}
+  .reveal-copy .frame-tag{font-size:12px;letter-spacing:.2em;color:var(--gold-deep);font-variant-numeric:tabular-nums;margin-bottom:20px}
+  /* 广告标语：位于产品左侧留白区，绝不遮挡右侧产品主体 */
+  .slogan{font-size:clamp(34px,4.6vw,60px);font-weight:600;letter-spacing:-.03em;line-height:1.15;max-width:460px}
+  .slogan em{font-style:normal;color:var(--gold-deep)}
+  .slogan-sub{margin-top:22px;color:var(--ink-2);font-size:17px;max-width:400px}
+  .reveal-visual{position:relative;height:70vh;display:flex;align-items:center;justify-content:center}
+  .bottle-wrap{
+    width:min(340px,72%);aspect-ratio:3/4.2;position:relative;
+    transform:translateY(calc((1 - var(--p)) * 90px)) scale(calc(.78 + var(--p) * .22));
+    opacity:calc(var(--p) * 1.4);
+    filter:blur(calc((1 - var(--p)) * 10px));
+    will-change:transform,opacity,filter;
+  }
+  .bottle-glow{position:absolute;inset:12% 6%;border-radius:50%;background:radial-gradient(circle,rgba(184,155,114,.28),transparent 68%);filter:blur(26px)}
+  .bottle-progress{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:180px;height:2px;background:var(--line)}
+  .bottle-progress span{display:block;height:100%;width:calc(var(--p) * 100%);background:var(--gold)}
+
+  /* ---------- 数字背书 ---------- */
+  .stats{background:var(--ink);color:#fff}
+  .stats h2{color:#fff}
+  .stats .eyebrow{color:var(--gold-soft)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:64px}
+  .stat-num{font-size:clamp(42px,5vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .stat-num span{color:var(--gold)}
+  .stat-label{margin-top:14px;font-size:14px;color:rgba(255,255,255,.6)}
+
+  /* ---------- 核心优势 ---------- */
+  .adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+  .adv-card{background:var(--bg-soft);border-radius:22px;padding:40px 34px;transition:transform .3s var(--ease),box-shadow .3s}
+  .adv-card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(0,0,0,.06)}
+  .adv-icon{width:48px;height:48px;border-radius:14px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;margin-bottom:28px;color:var(--gold-deep)}
+  .adv-card h3{margin-bottom:12px}
+  .adv-card p{font-size:15px;color:var(--ink-2);line-height:1.7}
+
+  /* ---------- 服务流程 ---------- */
+  .flow{background:var(--bg-warm)}
+  .flow-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:64px;position:relative}
+  .flow-step{position:relative;padding-top:26px;border-top:1px solid var(--gold-soft)}
+  .flow-step::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .flow-no{font-size:12px;color:var(--gold-deep);letter-spacing:.1em;font-weight:600;margin-bottom:10px}
+  .flow-step h4{font-size:16px;font-weight:600;margin-bottom:6px}
+  .flow-step p{font-size:13px;color:var(--ink-2);line-height:1.6}
+
+  /* ---------- 产品展示 ----------
+     素材替换点：把 .product-visual 内的 SVG 换成 <img src="你的产品图.jpg"> */
+  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+  .prod-card{background:var(--bg-soft);border-radius:22px;overflow:hidden;transition:transform .35s var(--ease)}
+  .prod-card:hover{transform:translateY(-6px)}
+  .prod-visual{height:340px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#faf8f5,#f0ebe3);position:relative}
+  .prod-visual svg{height:230px;filter:drop-shadow(0 22px 26px rgba(120,100,70,.16))}
+  .prod-tag{position:absolute;top:18px;left:18px;font-size:11px;letter-spacing:.1em;color:var(--gold-deep);background:rgba(255,255,255,.8);padding:5px 12px;border-radius:999px}
+  .prod-info{padding:26px 26px 30px}
+  .prod-info h3{font-size:19px;margin-bottom:6px}
+  .prod-info .prod-desc{font-size:13px;color:var(--ink-2);margin-bottom:16px;line-height:1.6}
+  .prod-price{font-size:15px;color:var(--gold-deep);font-weight:600}
+
+  /* ---------- 信任背书 ---------- */
+  .trust{background:var(--bg-soft)}
+  .cert-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:48px}
+  .cert{padding:14px 24px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink-2);background:#fff}
+  .quote{max-width:820px;margin:64px auto 0;text-align:center}
+  .quote p{font-size:clamp(22px,3vw,32px);font-weight:500;letter-spacing:-.015em;line-height:1.45}
+  .quote .who{margin-top:22px;font-size:14px;color:var(--ink-3)}
+
+  /* ---------- 联系方式 ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;align-items:start}
+  .contact-info .item{padding:22px 0;border-bottom:1px solid var(--line)}
+  .contact-info .item:first-child{padding-top:0}
+  .contact-info .k{font-size:12px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;margin-bottom:8px}
+  .contact-info .v{font-size:19px;font-weight:500}
+  .form{background:var(--bg-soft);border-radius:22px;padding:36px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:8px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;
+    font-size:15px;font-family:inherit;background:#fff;color:var(--ink);outline:none;transition:border .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+  .field textarea{resize:vertical;min-height:96px}
+  .form-note{font-size:12px;color:var(--ink-3);margin-top:14px;text-align:center}
+  .form-ok{display:none;margin-top:14px;padding:12px 16px;border-radius:12px;background:#eaf4ee;color:#2c6e49;font-size:14px;text-align:center}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:rgba(255,255,255,.55);padding:56px 0 40px;font-size:13px}
+  .foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-top .logo{color:#fff}
+  .foot-links{display:flex;gap:24px;flex-wrap:wrap}
+  .foot-links a:hover{color:#fff}
+  .foot-bottom{padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* ---------- 渐入动画 ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;background:rgba(255,255,255,.96);flex-direction:column;align-items:flex-start;padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}
+    .nav-links.open{display:flex}
+    .menu-btn{display:block}
+    .section{padding:80px 0}
+    .stats-grid{grid-template-columns:repeat(2,1fr);gap:36px 20px}
+    .adv-grid,.prod-grid{grid-template-columns:1fr}
+    .flow-grid{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr;gap:40px}
+    .reveal-grid{grid-template-columns:1fr;text-align:center;gap:8px}
+    .reveal-visual{height:44vh;order:-1}
+    .reveal-copy .slogan{margin:0 auto}
+    .slogan-sub{margin-left:auto;margin-right:auto}
+    .reveal-copy{opacity:1}
+  }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="index.html" class="logo">Ci<em>ci</em></a>
-      <button class="nav-toggle" aria-label="菜单"><span></span></button>
-      <ul class="nav-links">
-        <li><a href="index.html">首页</a></li>
-        <li><a href="about.html">关于我们</a></li>
-        <li><a href="products.html">产品服务</a></li>
-        <li><a href="contact.html">联系我们</a></li>
-        <li><a class="nav-login-link" href="login.html">登录</a></li>
-        <li class="user-chip">
-          <div class="avatar">?</div>
-          <div class="user-menu">
-            <div class="menu-mail"></div>
-            <a href="contact.html#my-inquiries">我的询价</a>
-            <button class="btn-signout">退出登录</button>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <video autoplay muted loop playsinline poster="assets/hero.png">
-      <source src="assets/Hero.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-mask"></div>
-    <div class="hero-content">
-      <div class="hero-kicker">CICI BEAUTY</div>
-      <h1>东方美学<br />藏于每一抹从容</h1>
-      <p class="sub">以科技配方，唤醒肌肤本真的光</p>
-      <div class="hero-actions">
-        <a href="products.html" class="btn btn-primary">探索产品</a>
-        <a href="about.html" class="btn btn-ghost">了解品牌</a>
-      </div>
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-in">
+    <a href="#top" class="logo"><span class="logo-dot"></span>CICI</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#reveal">产品揭晓</a>
+      <a href="#strength">品牌实力</a>
+      <a href="#advantage">核心优势</a>
+      <a href="#flow">服务流程</a>
+      <a href="#products">产品中心</a>
+      <a href="#contact" class="nav-cta">洽谈合作</a>
     </div>
-    <div class="hero-scroll-hint">SCROLL</div>
-  </section>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+  </div>
+</nav>
 
-  <!-- 品牌理念 -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">OUR PHILOSOPHY</span>
-        <h2>美，是一种从容的态度</h2>
-        <p class="lead">Cici 相信，真正的美不喧哗、不刻意。我们取东方植物精萃，融现代护肤科技，让护肤成为每日与自己温柔相处的仪式。</p>
+<!-- Hero 首屏：开场视频占位 -->
+<header class="hero" id="top">
+  <div class="hero-video-bg">
+    <!-- ===== 素材替换点 1：把下面这行替换为开场视频 =====
+         <video autoplay muted loop playsinline src="assets/opening.mp4"></video> -->
+    <div class="video-fallback"></div>
+    <div class="hero-shade"></div>
+  </div>
+  <div class="hero-content">
+    <div class="eyebrow">OEM / ODM · 化妆品智造</div>
+    <h1>Cici<br>让每一瓶，都值得托付</h1>
+    <p class="hero-sub">实力雄厚的化妆品代工厂，从配方研发到成品交付，以匠心与标准，成就你的品牌。</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-gold">洽谈代工合作</a>
+      <a href="#products" class="btn btn-line">探索产品</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>向下滚动</span><i></i></div>
+</header>
+
+<!-- 滚动驱动逐帧产品揭晓 -->
+<section class="reveal-stage" id="reveal">
+  <div class="reveal-sticky" id="revealSticky">
+    <div class="reveal-grid">
+      <div class="reveal-copy">
+        <div class="frame-tag" id="frameTag">FRAME 001 / 060</div>
+        <!-- 广告标语：位于左侧留白，不遮挡右侧产品主体 -->
+        <div class="slogan">把好配方，<br>装进<em>你的</em>瓶子里。</div>
+        <p class="slogan-sub">从一滴精华到一整条产线，Cici 以看得见的品质，让好产品如期而至。</p>
       </div>
-      <div class="card-grid">
-        <div class="feature-card reveal">
-          <div class="icon">🌿</div>
-          <h3>东方植萃</h3>
-          <p>甄选本草与花卉精萃，温润亲肤，把自然之力注入每一次护理。</p>
+      <div class="reveal-visual">
+        <div class="bottle-wrap">
+          <div class="bottle-glow"></div>
+          <!-- ===== 素材替换点 2：主推产品图可放这里 ===== -->
+          <svg viewBox="0 0 260 360" width="100%" height="100%" aria-label="主推产品">
+            <defs>
+              <linearGradient id="bg-glass" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#f3ece1"/><stop offset=".35" stop-color="#fffdf9"/>
+                <stop offset=".75" stop-color="#eae0d1"/><stop offset="1" stop-color="#d9ccb8"/>
+              </linearGradient>
+              <linearGradient id="bg-cap" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#a3875f"/><stop offset=".45" stop-color="#d7c09b"/>
+                <stop offset="1" stop-color="#8f7450"/>
+              </linearGradient>
+              <linearGradient id="bg-label" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#f7f2ea" stop-opacity=".95"/>
+              </linearGradient>
+            </defs>
+            <!-- 瓶盖 -->
+            <rect x="96" y="34" width="68" height="34" rx="6" fill="url(#bg-cap)"/>
+            <rect x="104" y="68" width="52" height="16" rx="3" fill="#cbb693"/>
+            <!-- 瓶颈 -->
+            <rect x="108" y="84" width="44" height="18" fill="#e7dccb"/>
+            <!-- 瓶身 -->
+            <rect x="52" y="100" width="156" height="238" rx="26" fill="url(#bg-glass)" stroke="#e2d7c6" stroke-width="1"/>
+            <!-- 高光 -->
+            <rect x="66" y="114" width="14" height="210" rx="7" fill="#ffffff" opacity=".55"/>
+            <!-- 标签 -->
+            <rect x="74" y="176" width="112" height="112" rx="6" fill="url(#bg-label)"/>
+            <text x="130" y="214" text-anchor="middle" font-family="Georgia,serif" font-size="24" letter-spacing="4" fill="#8f7450">CICI</text>
+            <line x1="104" y1="230" x2="156" y2="230" stroke="#d9ccb8" stroke-width="1"/>
+            <text x="130" y="252" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="2" fill="#b09a7d">ESSENCE SERUM</text>
+            <text x="130" y="270" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="1" fill="#c2b298">30 ml · 1.0 fl.oz</text>
+          </svg>
         </div>
-        <div class="feature-card reveal">
-          <div class="icon">🔬</div>
-          <h3>科技配方</h3>
-          <p>联合实验室研发，以稳定传输体系让活性成分真正被肌肤吸收。</p>
+        <div class="bottle-progress"><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 品牌实力 -->
+<section class="section stats" id="strength">
+  <div class="wrap">
+    <div class="eyebrow reveal">STRENGTH · 品牌实力</div>
+    <h2 class="reveal">用规模与标准，<br>守住每一分信任</h2>
+    <div class="stats-grid">
+      <div class="reveal"><div class="stat-num">20<span>+</span></div><div class="stat-label">年化妆品代工经验</div></div>
+      <div class="reveal"><div class="stat-num">12<span>万㎡</span></div><div class="stat-label">现代化智造基地</div></div>
+      <div class="reveal"><div class="stat-num">300<span>+</span></div><div class="stat-label">合作品牌客户</div></div>
+      <div class="reveal"><div class="stat-num">1.5<span>亿</span></div><div class="stat-label">年成品交付量</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 核心优势 -->
+<section class="section" id="advantage">
+  <div class="wrap">
+    <div class="eyebrow reveal">ADVANTAGE · 核心优势</div>
+    <h2 class="reveal">从配方到量产，<br>每一步都经得起检验</h2>
+    <div class="adv-grid">
+      <div class="adv-card reveal">
+        <div class="adv-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"/><path d="M7.5 15h9"/></svg>
         </div>
-        <div class="feature-card reveal">
-          <div class="icon">💎</div>
-          <h3>极简美学</h3>
-          <p>摒弃繁复，回归本质。黑金与香槟的克制设计，呼应内在的从容。</p>
+        <h3>自主研发配方库</h3>
+        <p>资深研发团队与上万组成熟配方储备，支持功效定制、配方微调与独家备案，缩短新品上市周期。</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
+        <h3>严苛品质管控</h3>
+        <p>全流程 GMPC / ISO 22716 质量体系，从原料溯源、微生物检测到成品留样，批批可追溯。</p>
       </div>
-    </div>
-  </section>
-
-  <!-- 数据统计 -->
-  <section class="stats-band">
-    <div class="container">
-      <div class="stats-grid reveal">
-        <div class="stat"><div class="num">12<small>年</small></div><div class="label">专注美妆研发</div></div>
-        <div class="stat"><div class="num">200<small>+</small></div><div class="label">经典单品</div></div>
-        <div class="stat"><div class="num">300<small>万</small></div><div class="label">用户信赖</div></div>
-        <div class="stat"><div class="num">36<small>国</small></div><div class="label">远销海外</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 精选产品 -->
-  <section class="section section-tint">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">BEST SELLERS</span>
-        <h2>明星甄选</h2>
-        <p class="lead">从底妆到香氛，每一件都是被反复验证的心头好。</p>
-      </div>
-      <div class="product-grid" id="home-products">
-        <div class="product-card reveal"><div class="ph"><span class="cat">彩妆</span><img src="assets/product-eyeshadow.jpeg" alt="星璨九色眼影盘" /></div><div class="info"><h3>星璨九色眼影盘 · 落日玫瑰</h3><p class="desc">九色渐变玫瑰调，哑光与珠光细腻配比，一盘搞定日常到晚宴。</p><div class="price-row"><span class="price"><small>¥</small>219</span><button class="ask" data-name="星璨九色眼影盘">询价</button></div></div></div>
-        <div class="product-card reveal"><div class="ph"><span class="cat">彩妆</span><img src="assets/product-lipstick.jpeg" alt="丝绒哑光唇膏" /></div><div class="info"><h3>丝绒哑光唇膏 · 勃艮第红</h3><p class="desc">高定丝绒质地，雾面不拔干，显色饱满持久一整天。</p><div class="price-row"><span class="price"><small>¥</small>169</span><button class="ask" data-name="丝绒哑光唇膏">询价</button></div></div></div>
-        <div class="product-card reveal"><div class="ph"><span class="cat">底妆</span><img src="assets/product-foundation.jpeg" alt="恒颜持妆粉底液" /></div><div class="info"><h3>恒颜持妆粉底液 · 24H</h3><p class="desc">轻盈奶油质地，24 小时持妆贴合，呈现柔焦般自然裸感肌。</p><div class="price-row"><span class="price"><small>¥</small>259</span><button class="ask" data-name="恒颜持妆粉底液">询价</button></div></div></div>
-        <div class="product-card reveal"><div class="ph"><span class="cat">香氛</span><img src="assets/product-perfume.jpeg" alt="花漾女士淡香水" /></div><div class="info"><h3>花漾女士淡香水</h3><p class="desc">前调柑橘清新，中调玫瑰茉莉，尾调麝香温润悠长。</p><div class="price-row"><span class="price"><small>¥</small>459</span><button class="ask" data-name="花漾女士淡香水">询价</button></div></div></div>
-      </div>
-      <div class="center-cta reveal"><a href="products.html" class="btn btn-outline">查看全部产品</a></div>
-    </div>
-  </section>
-
-  <!-- 服务流程 -->
-  <section class="section flow-band">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">HOW WE WORK</span>
-        <h2>从咨询到陪伴</h2>
-        <p class="lead">我们提供的不仅是产品，更是一整套从容变美的服务。</p>
-      </div>
-      <div class="flow-steps reveal">
-        <div class="flow-step"><div class="no">01</div><h4>肌肤咨询</h4><p>专业顾问一对一了解你的肤质与诉求。</p></div>
-        <div class="flow-step"><div class="no">02</div><h4>方案定制</h4><p>结合成分与肤况，推荐适配的产品组合。</p></div>
-        <div class="flow-step"><div class="no">03</div><h4>甄选配送</h4><p>正品直发，礼盒包装，安心送到家。</p></div>
-        <div class="flow-step"><div class="no">04</div><h4>使用指导</h4><p>附赠护肤手法与搭配建议，用得更对。</p></div>
-        <div class="flow-step"><div class="no">05</div><h4>长期陪伴</h4><p>会员专属回访，伴随你的每一步变化。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 用户评价 -->
-  <section class="section section-tint">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">WHAT THEY SAY</span>
-        <h2>她们的声音</h2>
-      </div>
-      <div class="quotes-grid">
-        <div class="quote-card reveal"><p>粉底液真的惊艳，带妆一整天也不卡粉，朋友都问我是不是换了皮肤。Cici 的质感配得上它的价格。</p><div class="who"><div class="avatar">林</div><div><b>林小姐</b><span>上海 · 干性肌</span></div></div></div>
-        <div class="quote-card reveal"><p>眼影盘配色太懂亚洲人了，落日玫瑰日常通勤也完全能驾驭，粉质软糯又不飞粉。</p><div class="who"><div class="avatar">Z</div><div><b>Zoe</b><span>广州 · 混油肌</span></div></div></div>
-        <div class="quote-card reveal"><p>香水尾调的麝香很温柔，不撞香。包装也高级，送闺蜜被夸了一整周。</p><div class="who"><div class="avatar">安</div><div><b>安安</b><span>成都 · 敏感肌</span></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta-band">
-    <div class="container reveal">
-      <h2>开启你的从容之美</h2>
-      <p>留下你的需求，专属顾问为你定制护肤方案</p>
-      <a href="contact.html" class="btn btn-primary">立即咨询</a>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="logo">Ci<em>ci</em></a>
-          <p>Cici 化妆品 —— 以东方美学为魂，以科技配方为骨，为每一位女性打造从容自信的日常之美。</p>
+      <div class="adv-card reveal">
+        <div class="adv-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>
         </div>
-        <div>
-          <h4>导航</h4>
-          <ul>
-            <li><a href="index.html">首页</a></li>
-            <li><a href="about.html">关于我们</a></li>
-            <li><a href="products.html">产品服务</a></li>
-            <li><a href="contact.html">联系我们</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>产品</h4>
-          <ul>
-            <li><a href="products.html">彩妆系列</a></li>
-            <li><a href="products.html">护肤系列</a></li>
-            <li><a href="products.html">香氛系列</a></li>
-            <li><a href="products.html">身体护理</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>联系</h4>
-          <address>
-            上海市静安区南京西路 1788 号<br />
-            客服热线：400-888-0000<br />
-            Email：hello@cici-beauty.com<br />
-            周一至周日 9:00–21:00
-          </address>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Cici 化妆品有限公司 版权所有</span>
-        <span>沪ICP备 0000000 号</span>
+        <h3>柔性智造产线</h3>
+        <p>自动化灌装与包装产线，小批量打样到大规模量产灵活切换，稳定交期，助力品牌轻装上阵。</p>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <script src="js/main.js"></script>
-  <script>
-    // 首页"询价"按钮：跳转到联系页并带入产品名
-    document.querySelectorAll('.ask').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var name = encodeURIComponent(b.getAttribute('data-name') || '');
-        location.href = 'contact.html?product=' + name + '#inquiry';
-      });
-    });
-  </script>
+<!-- 一站式服务流程 -->
+<section class="section flow" id="flow">
+  <div class="wrap">
+    <div class="eyebrow reveal">PROCESS · 一站式服务</div>
+    <h2 class="reveal">六个环节，全程无忧</h2>
+    <div class="flow-grid">
+      <div class="flow-step reveal"><div class="flow-no">01</div><h4>需求沟通</h4><p>明确品类、功效与定位</p></div>
+      <div class="flow-step reveal"><div class="flow-no">02</div><h4>配方研发</h4><p>定制方案与功效验证</p></div>
+      <div class="flow-step reveal"><div class="flow-no">03</div><h4>打样确认</h4><p>质地、香型与包材定版</p></div>
+      <div class="flow-step reveal"><div class="flow-no">04</div><h4>备案合规</h4><p>法规资料与备案协助</p></div>
+      <div class="flow-step reveal"><div class="flow-no">05</div><h4>规模生产</h4><p>洁净车间自动化灌装</p></div>
+      <div class="flow-step reveal"><div class="flow-no">06</div><h4>品控交付</h4><p>全检出库与物流跟进</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 产品展示（名称、价格、外观均为占位，可替换） -->
+<section class="section" id="products">
+  <div class="wrap">
+    <div class="eyebrow reveal">PRODUCTS · 产品中心</div>
+    <h2 class="reveal">成熟方案，即刻启用</h2>
+    <p class="lead muted reveal" style="margin-top:18px;max-width:640px">以下产品为展示样例，名称与价格可按你的实际产品线调整，支持 OEM 贴牌与配方定制。</p>
+    <div class="prod-grid">
+      <!-- 产品 1 -->
+      <div class="prod-card reveal">
+        <div class="prod-visual">
+          <span class="prod-tag">精华 · SERUM</span>
+          <svg viewBox="0 0 160 240" aria-label="焕亮精华液">
+            <defs><linearGradient id="p1" x1="0" x2="1"><stop offset="0" stop-color="#e9dfd0"/><stop offset=".5" stop-color="#fffdf9"/><stop offset="1" stop-color="#dccdb7"/></linearGradient></defs>
+            <rect x="62" y="20" width="36" height="24" rx="4" fill="#b89b72"/>
+            <rect x="34" y="56" width="92" height="168" rx="18" fill="url(#p1)" stroke="#e0d3bf"/>
+            <rect x="44" y="70" width="9" height="140" rx="4" fill="#fff" opacity=".6"/>
+            <rect x="48" y="112" width="64" height="66" rx="4" fill="#fff" opacity=".92"/>
+            <text x="80" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="13" letter-spacing="2" fill="#8f7450">CICI</text>
+            <text x="80" y="160" text-anchor="middle" font-family="sans-serif" font-size="6" letter-spacing="1" fill="#b09a7d">SERUM</text>
+          </svg>
+        </div>
+        <div class="prod-info"><h3>焕亮修护精华液</h3><p class="prod-desc">烟酰胺 + 玻尿酸复配，提亮保湿，30ml 磨砂玻璃瓶。</p><div class="prod-price">¥ 168 / 瓶 · 支持贴牌定制</div></div>
+      </div>
+      <!-- 产品 2 -->
+      <div class="prod-card reveal">
+        <div class="prod-visual">
+          <span class="prod-tag">面霜 · CREAM</span>
+          <svg viewBox="0 0 160 240" aria-label="紧致面霜">
+            <defs><linearGradient id="p2" x1="0" x2="1"><stop offset="0" stop-color="#e7ddd1"/><stop offset=".5" stop-color="#fffdfa"/><stop offset="1" stop-color="#d8c9b5"/></linearGradient></defs>
+            <rect x="36" y="74" width="88" height="22" rx="5" fill="#b89b72"/>
+            <rect x="30" y="96" width="100" height="112" rx="14" fill="url(#p2)" stroke="#e0d3bf"/>
+            <rect x="40" y="108" width="9" height="88" rx="4" fill="#fff" opacity=".6"/>
+            <rect x="46" y="132" width="68" height="48" rx="4" fill="#fff" opacity=".92"/>
+            <text x="80" y="156" text-anchor="middle" font-family="Georgia,serif" font-size="13" letter-spacing="2" fill="#8f7450">CICI</text>
+            <text x="80" y="172" text-anchor="middle" font-family="sans-serif" font-size="6" letter-spacing="1" fill="#b09a7d">CREAM</text>
+          </svg>
+        </div>
+        <div class="prod-info"><h3>紧致赋活面霜</h3><p class="prod-desc">多肽协同角鲨烷，柔润抗初老，50g 厚壁膏霜罐。</p><div class="prod-price">¥ 228 / 罐 · 支持贴牌定制</div></div>
+      </div>
+      <!-- 产品 3 -->
+      <div class="prod-card reveal">
+        <div class="prod-visual">
+          <span class="prod-tag">洁面 · CLEANSER</span>
+          <svg viewBox="0 0 160 240" aria-label="氨基酸洁面乳">
+            <defs><linearGradient id="p3" x1="0" x2="1"><stop offset="0" stop-color="#ece3d7"/><stop offset=".5" stop-color="#fffdf9"/><stop offset="1" stop-color="#ddceb9"/></linearGradient></defs>
+            <rect x="58" y="18" width="44" height="20" rx="4" fill="#b89b72"/>
+            <path d="M46 46 Q80 34 114 46 L118 208 Q80 220 42 208 Z" fill="url(#p3)" stroke="#e0d3bf"/>
+            <rect x="52" y="60" width="8" height="140" rx="4" fill="#fff" opacity=".6"/>
+            <rect x="54" y="112" width="52" height="64" rx="4" fill="#fff" opacity=".92"/>
+            <text x="80" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="13" letter-spacing="2" fill="#8f7450">CICI</text>
+            <text x="80" y="160" text-anchor="middle" font-family="sans-serif" font-size="6" letter-spacing="1" fill="#b09a7d">CLEANSER</text>
+          </svg>
+        </div>
+        <div class="prod-info"><h3>氨基酸温和洁面乳</h3><p class="prod-desc">弱酸性氨基酸体系，洁净不紧绷，120g 软管装。</p><div class="prod-price">¥ 98 / 支 · 支持贴牌定制</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 信任背书 -->
+<section class="section trust" id="trust">
+  <div class="wrap" style="text-align:center">
+    <div class="eyebrow reveal">CERTIFICATION · 资质与信赖</div>
+    <h2 class="reveal">合规为底，数据为证</h2>
+    <div class="cert-row" style="justify-content:center">
+      <span class="cert reveal">GMPC 化妆品良好生产规范</span>
+      <span class="cert reveal">ISO 22716 国际认证</span>
+      <span class="cert reveal">ISO 9001 质量管理体系</span>
+      <span class="cert reveal">国家药监局备案资质</span>
+      <span class="cert reveal">第三方权威检测报告</span>
+    </div>
+    <div class="quote reveal">
+      <p>“选择 Cici，不只是找一家工厂，而是找了一个能陪品牌一起把产品做好的长期伙伴。”</p>
+      <div class="who">— 某新锐护肤品牌创始人 · 合作 5 年</div>
+    </div>
+  </div>
+</section>
+
+<!-- 联系方式 -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="eyebrow reveal">CONTACT · 联系我们</div>
+    <h2 class="reveal">聊聊你的下一个产品</h2>
+    <p class="lead muted reveal" style="margin-top:18px;max-width:600px">留下需求，我们的客户经理将在 1 个工作日内与你对接，提供打样与报价方案。</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="item"><div class="k">商务合作热线</div><div class="v">400-800-0688</div></div>
+        <div class="item"><div class="k">邮箱</div><div class="v">business@cici-odeo.com</div></div>
+        <div class="item"><div class="k">工厂地址</div><div class="v">广东省广州市白云区化妆品产业园 Cici 智造基地</div></div>
+        <div class="item"><div class="k">工作时间</div><div class="v">周一至周六 09:00 – 18:00</div></div>
+      </div>
+      <!-- 表单占位：正式上线需接入后端接口，注意防注入与隐私合规 -->
+      <form class="form reveal" id="contactForm">
+        <div class="field"><label for="f-name">您的称呼</label><input id="f-name" name="name" type="text" placeholder="如：张女士" required></div>
+        <div class="field"><label for="f-company">品牌 / 公司名称</label><input id="f-company" name="company" type="text" placeholder="填写您的品牌"></div>
+        <div class="field"><label for="f-phone">联系电话</label><input id="f-phone" name="phone" type="tel" placeholder="手机号或座机" required></div>
+        <div class="field"><label for="f-need">合作需求</label>
+          <select id="f-need" name="need"><option>护肤代工 OEM / ODM</option><option>彩妆代工</option><option>配方定制研发</option><option>包材与一站式交付</option><option>其他</option></select>
+        </div>
+        <div class="field"><label for="f-msg">补充说明</label><textarea id="f-msg" name="msg" placeholder="品类、预计起订量、上市时间等"></textarea></div>
+        <button type="submit" class="btn btn-gold" style="width:100%">提交合作意向</button>
+        <div class="form-note">提交即表示同意我们仅将上述信息用于商务对接</div>
+        <div class="form-ok" id="formOk">已收到您的意向，我们会尽快联系您（演示版，正式上线需接入后端）。</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div><div class="logo"><span class="logo-dot"></span>CICI</div><p style="margin-top:12px;max-width:320px;line-height:1.7">专注化妆品 OEM / ODM 智造，以品质与诚信，成就每一个品牌。</p></div>
+      <div class="foot-links"><a href="#strength">品牌实力</a><a href="#advantage">核心优势</a><a href="#flow">服务流程</a><a href="#products">产品中心</a><a href="#contact">联系我们</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Cici 化妆品代工厂 · 保留所有权利</span><span>本页为演示版，图片 / 视频 / 联系方式均为占位</span></div>
+  </div>
+</footer>
+
+<script>
+  /* ---------- 移动端菜单 ---------- */
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+  /* ---------- 滚动驱动逐帧产品揭晓 ---------- */
+  const stage=document.getElementById('reveal');
+  const sticky=document.getElementById('revealSticky');
+  const frameTag=document.getElementById('frameTag');
+  let ticking=false;
+  function updateReveal(){
+    const rect=stage.getBoundingClientRect();
+    const scrollable=stage.offsetHeight-window.innerHeight;
+    let p=scrollable>0 ? -rect.top/scrollable : 1;
+    p=Math.max(0,Math.min(1,p));
+    sticky.style.setProperty('--p',p.toFixed(4));
+    frameTag.textContent='FRAME '+String(Math.round(p*59)+1).padStart(3,'0')+' / 060';
+    ticking=false;
+  }
+  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateReveal);ticking=true}},{passive:true});
+  window.addEventListener('resize',updateReveal);
+  updateReveal();
+
+  /* ---------- 元素渐入 ---------- */
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ---------- 表单演示提交（正式上线需替换为后端 API） ---------- */
+  document.getElementById('contactForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('formOk').style.display='block';
+    this.reset();
+  });
+</script>
 </body>
 </html>
